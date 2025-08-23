@@ -121,7 +121,7 @@ jobs:
           - arch: amd64
             runner: ubuntu-latest
           - arch: arm64
-            runner: ubuntu-latest-arm64
+            runner: 	ubuntu-24.04-arm
     outputs:
       image_digest: ${{ steps.kaniko-base.outputs.digest }}
     runs-on: ${{ matrix.runner }}
@@ -153,8 +153,6 @@ jobs:
           # Set the platform according to the matrix
           build-args: |
             --build-arg=TARGETARCH=${{ matrix.arch }}
-          # Kaniko-specific platform arg, if supported
-          platform: linux/${{ matrix.arch }}
 
       # The fine-grained access tokens used by these requests need to have read & write access to \"Contents\"
       # (Explored GH Webhooks instead of these steps instead, but couldn't get the auth to work)
